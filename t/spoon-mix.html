@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한 숟갈씩 옮기기 | 논리 추론 문제와 풀이</title>
+<meta name="description" content="물컵에 물이, 주스컵에 주스가 똑같이 200mL씩 있습니다. 주스 한 숟갈을 물컵에 넣고 잘 저은 뒤, 섞인 것을 똑같이 한 숟갈 떠서 주스컵에 넣었습니다. 섞어도 전체 부피는 변하지 않습니다. 물컵에 든 주스와 주스컵에 든 물 가운데 어느 쪽이 더 많을까요?">
+<link rel="canonical" href="https://saenggakhanip.com/t/spoon-mix.html">
+<meta property="og:title" content="한 숟갈씩 옮기기 | 논리 추론 문제와 풀이">
+<meta property="og:description" content="물컵에 물이, 주스컵에 주스가 똑같이 200mL씩 있습니다. 주스 한 숟갈을 물컵에 넣고 잘 저은 뒤, 섞인 것을 똑같이 한 숟갈 떠서 주스컵에 넣었습니다. 섞어도 전체 부피는 변하지 않습니다. 물컵에 든 주스와 주스컵에 든 물 가운데 어느 쪽이 더 많을까요?">
+<meta property="og:url" content="https://saenggakhanip.com/t/spoon-mix.html">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css?v=e68f06c1">
+<noscript><style>.sol{display:block!important}.below{display:none!important}</style></noscript>
+</head>
+<body>
+<div class="wrap">
+<header><a href="../">생각 한입</a></header>
+<main>
+<h1>한 숟갈씩 옮기기</h1>
+<div class="paper">
+<p>물컵에 물이, 주스컵에 주스가 똑같이 200mL씩 있습니다. 주스 한 숟갈을 물컵에 넣고 잘 저은 뒤, 섞인 것을 똑같이 한 숟갈 떠서 주스컵에 넣었습니다. 섞어도 전체 부피는 변하지 않습니다.</p>
+
+<fieldset><legend>물컵에 든 주스와 주스컵에 든 물 가운데 어느 쪽이 더 많을까요?</legend>
+<label><input type="radio" name="a" value="0"><span>똑같다.</span></label>
+<label><input type="radio" name="a" value="1"><span>물컵에 든 주스가 더 많다.</span></label>
+<label><input type="radio" name="a" value="2"><span>주스컵에 든 물이 더 많다.</span></label>
+<label><input type="radio" name="a" value="3"><span>숟갈의 크기에 따라 다르다.</span></label>
+</fieldset>
+</div>
+<div class="below"><p id="msg" role="status"></p><button type="button" id="send">답 제출</button></div>
+<section class="sol" id="sol" data-a="0" hidden>
+<h2>풀이</h2>
+<p class="ans">정답: 똑같다.</p>
+<p>마지막에 두 컵은 다시 200mL씩입니다. 물컵에 주스가 들어온 만큼 물이 빠져나갔고, 그 물은 모두 주스컵에 있습니다. 그래서 두 양은 똑같습니다.</p>
+<h3>다른 선택지가 답이 아닌 까닭</h3>
+<ul class="why"><li><b>물컵에 든 주스가 더 많다.</b><br>처음에 순수한 주스를 옮겼지만, 그중 조금은 두 번째 숟갈에 실려 돌아왔습니다.</li><li><b>주스컵에 든 물이 더 많다.</b><br>두 번째 숟갈에는 주스도 섞여 있어 물은 한 숟갈보다 적습니다.</li><li><b>숟갈의 크기에 따라 다르다.</b><br>숟갈이 크든 작든 두 컵은 다시 200mL가 되니 결과가 같습니다.</li></ul>
+<p class="tip">중간 과정이 복잡하면 처음과 끝의 양을 견주어 보세요.</p>
+</section>
+<p class="near"><a href="../t/cards-to-flip.html" aria-label="이전 문제" title="이전 문제">←</a><a href="../t/missing-corners.html" aria-label="다음 문제" title="다음 문제">→</a></p>
+</main>
+</div>
+<script src="../app.js?v=bd65db19"></script>
+</body>
+</html>

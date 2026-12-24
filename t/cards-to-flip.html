@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>뒤집어야 할 카드 | 논리 추론 문제와 풀이</title>
+<meta name="description" content="카드마다 한 면에는 동물이, 다른 면에는 색이 그려져 있습니다. 책상 위에 고양이, 개, 노랑, 파랑이 보이는 카드가 한 장씩 있습니다. 누군가 “고양이 카드의 뒷면은 모두 노랑이다”라고 말했습니다. 이 네 장에 대해 말이 맞는지 확인하려면 반드시 뒤집어야 할 카드를 모두 고른 것은 무엇일까요?">
+<link rel="canonical" href="https://saenggakhanip.com/t/cards-to-flip.html">
+<meta property="og:title" content="뒤집어야 할 카드 | 논리 추론 문제와 풀이">
+<meta property="og:description" content="카드마다 한 면에는 동물이, 다른 면에는 색이 그려져 있습니다. 책상 위에 고양이, 개, 노랑, 파랑이 보이는 카드가 한 장씩 있습니다. 누군가 “고양이 카드의 뒷면은 모두 노랑이다”라고 말했습니다. 이 네 장에 대해 말이 맞는지 확인하려면 반드시 뒤집어야 할 카드를 모두 고른 것은 무엇일까요?">
+<meta property="og:url" content="https://saenggakhanip.com/t/cards-to-flip.html">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css?v=e68f06c1">
+<noscript><style>.sol{display:block!important}.below{display:none!important}</style></noscript>
+</head>
+<body>
+<div class="wrap">
+<header><a href="../">생각 한입</a></header>
+<main>
+<h1>뒤집어야 할 카드</h1>
+<div class="paper">
+<p>카드마다 한 면에는 동물이, 다른 면에는 색이 그려져 있습니다. 책상 위에 고양이, 개, 노랑, 파랑이 보이는 카드가 한 장씩 있습니다. 누군가 “고양이 카드의 뒷면은 모두 노랑이다”라고 말했습니다.</p>
+
+<fieldset><legend>이 네 장에 대해 말이 맞는지 확인하려면 반드시 뒤집어야 할 카드를 모두 고른 것은 무엇일까요?</legend>
+<label><input type="radio" name="a" value="0"><span>고양이만</span></label>
+<label><input type="radio" name="a" value="1"><span>고양이와 노랑</span></label>
+<label><input type="radio" name="a" value="2"><span>네 장 모두</span></label>
+<label><input type="radio" name="a" value="3"><span>고양이와 파랑</span></label>
+</fieldset>
+</div>
+<div class="below"><p id="msg" role="status"></p><button type="button" id="send">답 제출</button></div>
+<section class="sol" id="sol" data-a="3" hidden>
+<h2>풀이</h2>
+<p class="ans">정답: 고양이와 파랑</p>
+<p>말이 틀리는 경우는 ‘고양이인데 노랑이 아닌’ 카드가 있을 때뿐입니다. 그럴 수 있는 것은 고양이가 보이는 카드와, 노랑이 아닌 파랑이 보이는 카드입니다.</p>
+<h3>다른 선택지가 답이 아닌 까닭</h3>
+<ul class="why"><li><b>고양이만</b><br>파랑 뒤에 고양이가 있으면 말이 틀린 것이니 파랑도 보아야 합니다.</li><li><b>고양이와 노랑</b><br>노랑 뒤에 개가 있어도 말은 틀리지 않습니다. 노랑은 볼 필요가 없습니다.</li><li><b>네 장 모두</b><br>개와 노랑은 뒤에 무엇이 있어도 말을 틀리게 만들지 못합니다.</li></ul>
+<p class="tip">맞는 예를 찾기보다, 말을 틀리게 만들 수 있는 것부터 찾아보세요.</p>
+</section>
+<p class="near"><a href="../t/odd-birthday.html" aria-label="이전 문제" title="이전 문제">←</a><a href="../t/spoon-mix.html" aria-label="다음 문제" title="다음 문제">→</a></p>
+</main>
+</div>
+<script src="../app.js?v=bd65db19"></script>
+</body>
+</html>

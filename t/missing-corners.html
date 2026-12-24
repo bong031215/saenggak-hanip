@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>두 모퉁이가 없는 판 | 논리 추론 문제와 풀이</title>
+<meta name="description" content="가로 8칸, 세로 8칸인 체스판에서 대각선으로 마주 보는 두 모퉁이 칸을 잘라 내 62칸이 남았습니다. 나란히 붙은 두 칸을 덮는 조각 31개로 남은 칸을 겹치지 않게 모두 덮으려고 합니다. 바르게 말한 것은 무엇일까요?">
+<link rel="canonical" href="https://saenggakhanip.com/t/missing-corners.html">
+<meta property="og:title" content="두 모퉁이가 없는 판 | 논리 추론 문제와 풀이">
+<meta property="og:description" content="가로 8칸, 세로 8칸인 체스판에서 대각선으로 마주 보는 두 모퉁이 칸을 잘라 내 62칸이 남았습니다. 나란히 붙은 두 칸을 덮는 조각 31개로 남은 칸을 겹치지 않게 모두 덮으려고 합니다. 바르게 말한 것은 무엇일까요?">
+<meta property="og:url" content="https://saenggakhanip.com/t/missing-corners.html">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css?v=e68f06c1">
+<noscript><style>.sol{display:block!important}.below{display:none!important}</style></noscript>
+</head>
+<body>
+<div class="wrap">
+<header><a href="../">생각 한입</a></header>
+<main>
+<h1>두 모퉁이가 없는 판</h1>
+<div class="paper">
+<p>가로 8칸, 세로 8칸인 체스판에서 대각선으로 마주 보는 두 모퉁이 칸을 잘라 내 62칸이 남았습니다. 나란히 붙은 두 칸을 덮는 조각 31개로 남은 칸을 겹치지 않게 모두 덮으려고 합니다.</p>
+
+<fieldset><legend>바르게 말한 것은 무엇일까요?</legend>
+<label><input type="radio" name="a" value="0"><span>62는 31의 두 배이니 덮을 수 있다.</span></label>
+<label><input type="radio" name="a" value="1"><span>조각을 잘 돌려 놓으면 덮을 수 있다.</span></label>
+<label><input type="radio" name="a" value="2"><span>어느 모퉁이든 두 개를 잘라 내면 덮을 수 없다.</span></label>
+<label><input type="radio" name="a" value="3"><span>검은 칸과 흰 칸의 수가 달라 덮을 수 없다.</span></label>
+</fieldset>
+</div>
+<div class="below"><p id="msg" role="status"></p><button type="button" id="send">답 제출</button></div>
+<section class="sol" id="sol" data-a="3" hidden>
+<h2>풀이</h2>
+<p class="ans">정답: 검은 칸과 흰 칸의 수가 달라 덮을 수 없다.</p>
+<p>나란한 두 칸은 색이 다르니 조각 하나는 늘 검은 칸 하나와 흰 칸 하나를 덮습니다. 그런데 대각선으로 마주 보는 두 모퉁이는 색이 같습니다. 잘라 내면 한 색은 32칸, 다른 색은 30칸이 남아 짝이 맞지 않습니다.</p>
+<h3>다른 선택지가 답이 아닌 까닭</h3>
+<ul class="why"><li><b>62는 31의 두 배이니 덮을 수 있다.</b><br>칸 수가 맞는 것만으로는 모자랍니다. 조각이 어떤 두 칸을 덮는지도 보아야 합니다.</li><li><b>조각을 잘 돌려 놓으면 덮을 수 있다.</b><br>어떻게 돌려도 조각 하나는 검은 칸과 흰 칸을 하나씩 덮습니다.</li><li><b>어느 모퉁이든 두 개를 잘라 내면 덮을 수 없다.</b><br>색이 다른 두 모퉁이를 잘라 냈다면 덮을 수 있습니다.</li></ul>
+<p class="tip">안 된다는 것을 보이려면, 모든 방법에 똑같이 적용되는 성질을 찾으세요.</p>
+</section>
+<p class="near"><a href="../t/spoon-mix.html" aria-label="이전 문제" title="이전 문제">←</a><a href="../today.html" aria-label="다음 문제" title="다음 문제">→</a></p>
+</main>
+</div>
+<script src="../app.js?v=bd65db19"></script>
+</body>
+</html>
