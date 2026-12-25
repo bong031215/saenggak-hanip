@@ -42,24 +42,25 @@
     if (done) document.querySelector('input[name=a][value="' + el('sol').dataset.a + '"]').checked = true;
     el('msg').textContent = done ? '정답입니다.' : '';
   }
-  // 사이트 주소를 나눈다. 손으로 쓰는 기기에서는 공유 창을 열고, 그 밖에는 주소를 복사한다.
-  function share(button) {
+  // 사이트 주소를 나눈다. 앱을 고르는 공유 창을 열고, 창을 열 수 없는 브라우저에서는 주소를 복사한다.
+  function share(label) {
     var url = 'https://saenggakhanip.com/';
     var say = function (t) {
-      button.textContent = t;
-      setTimeout(function () { button.textContent = '공유하기'; }, 2500);
+      label.textContent = t;
+      setTimeout(function () { label.textContent = '공유하기'; }, 2500);
     };
     var fail = function () { say('주소: saenggakhanip.com'); };
     var copy = function () {
       if (!navigator.clipboard) { fail(); return; }
       navigator.clipboard.writeText(url).then(function () { say('주소를 복사했습니다.'); }, fail);
     };
-    if (!navigator.share || !matchMedia('(pointer:coarse)').matches) { copy(); return; }
+    if (!navigator.share) { copy(); return; }
     // 공유 창을 그냥 닫았을 때는 아무것도 하지 않는다.
     navigator.share({ title: '생각 한입', text: '하루 한 문제, 논리 추론', url: url }).catch(function (e) { if (e.name !== 'AbortError') copy(); });
   }
   document.addEventListener('click', function (ev) {
-    if (ev.target.id === 'share') { share(ev.target); return; }
+    var button = ev.target.closest('#share');
+    if (button) { share(button.querySelector('span')); return; }
     if (ev.target.id === 'again') {
       solved('');
       restore();
