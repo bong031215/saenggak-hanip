@@ -49,10 +49,22 @@
       label.textContent = t;
       setTimeout(function () { label.textContent = '공유하기'; }, 2500);
     };
-    var fail = function () { say('주소: saenggakhanip.com'); };
+    var done = function () { say('주소가 복사되었습니다.'); };
+    // 복사 기능이 막힌 브라우저에서는 보이지 않는 칸에 주소를 넣고 옛 방법으로 복사한다.
+    var old = function () {
+      var box = document.createElement('textarea'), ok = false;
+      box.value = url;
+      box.readOnly = true;
+      box.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.append(box);
+      box.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      box.remove();
+      if (ok) done(); else say('복사하지 못했습니다.');
+    };
     var copy = function () {
-      if (!navigator.clipboard) { fail(); return; }
-      navigator.clipboard.writeText(url).then(function () { say('주소를 복사했습니다.'); }, fail);
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, old);
+      else old();
     };
     if (!navigator.share) { copy(); return; }
     // 공유 창을 그냥 닫았을 때는 아무것도 하지 않는다.
