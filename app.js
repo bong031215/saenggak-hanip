@@ -42,7 +42,7 @@
     if (done) document.querySelector('input[name=a][value="' + el('sol').dataset.a + '"]').checked = true;
     el('msg').textContent = done ? '정답입니다.' : '';
   }
-  // 사이트 주소를 나눈다. 앱을 고르는 공유 창을 열고, 창을 열 수 없는 브라우저에서는 주소를 복사한다.
+  // 사이트 주소를 나눈다. 휴대폰과 태블릿에서는 앱을 고르는 공유 창을 열고, 컴퓨터에서는 주소를 복사한다.
   function share(label) {
     var url = 'https://saenggakhanip.com/';
     var say = function (t) {
@@ -66,7 +66,10 @@
       if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, old);
       else old();
     };
-    if (!navigator.share) { copy(); return; }
+    // 아이패드는 자신을 맥이라고 알리므로 손가락으로 누르는 화면인지도 본다.
+    var ua = navigator.userAgent;
+    var phone = /Android|iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (!phone || !navigator.share) { copy(); return; }
     // 공유 창을 그냥 닫았을 때는 아무것도 하지 않는다.
     navigator.share({ title: '생각 한입', text: '하루 한 문제, 논리 추론', url: url }).catch(function (e) { if (e.name !== 'AbortError') copy(); });
   }
