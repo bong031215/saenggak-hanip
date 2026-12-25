@@ -9,7 +9,6 @@ header{padding:22px 0}
 header a{font-weight:700;color:var(--ink);text-decoration:none}
 h1{font-size:1.75rem;line-height:1.35;margin:.2em 0 .5em;text-wrap:balance}
 h2{font-size:1.15rem;margin:0}
-h3{font-size:1rem;margin:22px 0 0}
 .lead,.meta{color:var(--soft);margin:0}
 [hidden]{display:none!important}
 .tbl{overflow-x:auto;margin:20px 0}
@@ -33,22 +32,14 @@ input{accent-color:var(--mark)}
 button{font:inherit;white-space:nowrap;padding:8px 2px;border:0;background:none;color:var(--soft);cursor:pointer}
 .sol{margin-top:26px;border-top:2px solid var(--mark);padding-top:18px}
 .sol ol{padding-left:24px}.sol li{margin:9px 0}
-.why{list-style:none;padding:0;margin:0}
 .ans{font-weight:700;font-size:1.1rem;margin:8px 0 0}
 .tip{background:var(--tint);padding:14px 18px;border-radius:6px}
-.near{display:flex;justify-content:flex-end;margin:20px -12px 0 0;font-size:1.3rem;line-height:1}
-.near a{padding:12px}
-.near a,footer a{color:var(--soft);text-decoration:none}
+footer a{color:var(--soft);text-decoration:none}
 footer a+a{margin-left:18px}
 .home{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 .home main{margin:auto;padding:48px 0;width:100%;max-width:280px;text-align:center}
 .home h1{font-size:2.8rem;line-height:1.2;letter-spacing:-.03em;margin:0}
 .home .lead{margin:8px 0 36px}
-.list{list-style:none;padding:0;margin:10px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.list li:not([hidden])~li:not([hidden]){border-top:1px solid var(--line)}
-.list a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 18px;color:var(--ink);text-decoration:none}
-.list a:focus-visible{background:var(--tint);outline-offset:-3px}
-.list time,.list small{flex:none;font-size:.88rem;color:var(--soft)}
 .go{display:block;margin-top:10px;padding:13px 20px;border:1px solid var(--ink);border-radius:6px;color:var(--ink);font-weight:700;text-decoration:none}
 .first{background:var(--mark);border-color:var(--mark);color:var(--bg)}
 main{padding-bottom:64px}
@@ -56,8 +47,8 @@ footer{padding:18px 0 28px;text-align:center;font-size:.88rem}
 @media(max-width:480px){.paper{padding:20px 16px}.conds{padding-right:12px}}
 /* 올렸을 때 색은 마우스에서만. 손가락으로 누르는 화면에서는 고른 답과 함께 칠해지지 않게 한다. */
 @media(hover:hover) and (pointer:fine){
-label:has(:enabled):hover,.list a:hover,.go:not(.first):hover{background:var(--tint)}
+label:has(:enabled):hover,.go:not(.first):hover{background:var(--tint)}
 .first:hover{background:var(--ink);border-color:var(--ink)}
-button:hover,.near a:hover{color:var(--ink)}
+button:hover{color:var(--ink)}
 button:hover,footer a:hover{text-decoration:underline}
 }

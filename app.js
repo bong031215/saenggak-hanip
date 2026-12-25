@@ -43,17 +43,7 @@
     finish(false);
   });
 
-  // 목록 화면: 지난 '오늘의 문제'(날짜 있음)가 맨 위에 붙고, 모두 10개까지만 보여 준다.
-  var opened = dayOf(Date.now()), more = el('more');
-  if (more) {
-    var now = opened - more.dataset.start, all = Array.from(more.children);
-    var current = Math.max.apply(null, all.map(function (li) { return +li.dataset.n; }).filter(function (n) { return n <= now; }));
-    // 지금 나가는 문제와 아직 나가지 않은 문제는 숨겨 둔다.
-    var ready = all.filter(function (li) { return !(+li.dataset.n >= current); });
-    // 가장 최근 10개만 보인다. 새 문제가 붙으면 맨 아래 문제부터 사라진다.
-    ready.forEach(function (li, i) { li.hidden = i >= 10; });
-  }
-
+  var opened = dayOf(Date.now());
   // 오늘의 문제 화면: 한국 시간 날짜에 맞는 문제를 불러온다.
   var box = el('today');
   var list = box ? box.dataset.q.split(' ') : [], shown = '';
@@ -69,7 +59,6 @@
       return r.text();
     }).then(function (t) {
       var main = new DOMParser().parseFromString(t, 'text/html').querySelector('main');
-      main.querySelector('.near').remove();
       box.innerHTML = main.innerHTML;
     }).catch(function () {
       shown = '';
@@ -80,7 +69,7 @@
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) return;
     // 켜 둔 채 날이 바뀌었으면 새 문제를 받으려고 화면을 다시 연다.
-    if ((box || more) && dayOf(Date.now()) !== opened) { location.reload(); return; }
+    if (box && dayOf(Date.now()) !== opened) { location.reload(); return; }
     load();
     count();
   });
