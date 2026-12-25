@@ -40,15 +40,14 @@ footer a+a{margin-left:18px}
 .home main{margin:auto;padding:48px 0;width:100%;max-width:280px;text-align:center}
 .home h1{font-size:2.8rem;line-height:1.2;letter-spacing:-.03em;margin:0}
 .home .lead{margin:8px 0 36px}
-.go{display:block;margin-top:10px;padding:13px 20px;border:1px solid var(--ink);border-radius:6px;color:var(--ink);font-weight:700;text-decoration:none}
-.first{background:var(--mark);border-color:var(--mark);color:var(--bg)}
+.go{display:block;margin-top:10px;padding:14px 20px;border-radius:6px;background:var(--mark);color:var(--bg);font-weight:700;text-decoration:none}
 main{padding-bottom:64px}
 footer{padding:18px 0 28px;text-align:center;font-size:.88rem}
 @media(max-width:480px){.paper{padding:20px 16px}.conds{padding-right:12px}}
 /* 올렸을 때 색은 마우스에서만. 손가락으로 누르는 화면에서는 고른 답과 함께 칠해지지 않게 한다. */
 @media(hover:hover) and (pointer:fine){
-label:has(:enabled):hover,.go:not(.first):hover{background:var(--tint)}
-.first:hover{background:var(--ink);border-color:var(--ink)}
+label:has(:enabled):hover{background:var(--tint)}
+.go:hover{background:var(--ink)}
 button:hover{color:var(--ink)}
 button:hover,footer a:hover{text-decoration:underline}
 }
