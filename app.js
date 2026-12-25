@@ -16,6 +16,15 @@
   }
   count();
 
+  // 맞힌 문제의 이름만 브라우저에 둔다. 저장이 막힌 브라우저에서는 새로고침하면 처음 상태로 돌아간다.
+  function solved(slug) {
+    try {
+      if (slug === undefined) return localStorage.getItem('hanip-done');
+      if (slug) localStorage.setItem('hanip-done', slug);
+      else localStorage.removeItem('hanip-done');
+    } catch (e) {}
+  }
+
   // 맞히면 풀이를 펼친 채로 두고 답을 바꾸지 못하게 한다. done이 false면 처음 상태로 돌린다.
   function finish(done) {
     el('sol').hidden = !done;
@@ -25,23 +34,36 @@
       if (!done) i.checked = false;
     });
   }
+  // 이미 맞힌 문제면 정답과 풀이를 보여 주고, 아니면 처음 상태로 보여 준다.
+  function restore() {
+    if (!el('sol')) return;
+    var done = solved() === el('sol').dataset.slug;
+    finish(done);
+    if (done) document.querySelector('input[name=a][value="' + el('sol').dataset.a + '"]').checked = true;
+    el('msg').textContent = done ? '정답입니다.' : '';
+  }
   document.addEventListener('click', function (ev) {
+    if (ev.target.id === 'again') {
+      solved('');
+      restore();
+      scrollTo(0, 0);
+      return;
+    }
     if (ev.target.id !== 'send') return;
     var picked = document.querySelector('input[name=a]:checked');
     var right = !!picked && picked.value === el('sol').dataset.a;
     el('msg').textContent = right ? '정답입니다.' : picked ? '정답이 아닙니다' : '답을 먼저 골라 주세요.';
-    if (right) finish(true);
+    if (right) {
+      solved(el('sol').dataset.slug);
+      finish(true);
+    }
   });
   // 다른 답을 고르면 앞서 나온 말을 지운다.
   document.addEventListener('change', function (ev) {
     if (ev.target.name === 'a') el('msg').textContent = '';
   });
-  // 새로고침하거나 나갔다 돌아오면 브라우저가 기억한 화면 대신 처음 상태로 보여 준다.
-  window.addEventListener('pageshow', function () {
-    if (!el('sol')) return;
-    el('msg').textContent = '';
-    finish(false);
-  });
+  // 새로고침하거나 나갔다 돌아왔을 때. 맞히기 전에 고른 답은 남기지 않는다.
+  window.addEventListener('pageshow', restore);
 
   var opened = dayOf(Date.now());
   // 오늘의 문제 화면: 한국 시간 날짜에 맞는 문제를 불러온다.
@@ -60,6 +82,7 @@
     }).then(function (t) {
       var main = new DOMParser().parseFromString(t, 'text/html').querySelector('main');
       box.innerHTML = main.innerHTML;
+      restore();
     }).catch(function () {
       shown = '';
       box.innerHTML = '<p>문제를 불러오지 못했습니다. <a href="' + url + '">오늘의 문제 열기</a></p>';
