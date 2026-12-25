@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사물함 번호 붙이기 | 생각 한입</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="0부터 9까지 한 자리 숫자 스티커가 숫자마다 열 장씩 있습니다. 이것으로 사물함에 60번부터 차례로 번호를 붙입니다. 6과 9는 뒤집어 서로 바꿔 쓸 수 있습니다. 몇 번까지 붙일 수 있을까요?">
+<link rel="canonical" href="https://saenggakhanip.com/q/locker-stickers.html">
+<meta property="og:title" content="사물함 번호 붙이기 | 생각 한입">
+<meta property="og:description" content="0부터 9까지 한 자리 숫자 스티커가 숫자마다 열 장씩 있습니다. 이것으로 사물함에 60번부터 차례로 번호를 붙입니다. 6과 9는 뒤집어 서로 바꿔 쓸 수 있습니다. 몇 번까지 붙일 수 있을까요?">
+<meta property="og:url" content="https://saenggakhanip.com/q/locker-stickers.html">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg?v=d64b9106" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css?v=dbde527b">
+<noscript><style>.sol{display:block!important}.below{display:none!important}</style></noscript>
+</head>
+<body>
+<div class="wrap">
+<header><a href="../">생각 한입</a></header>
+<main>
+<h1>사물함 번호 붙이기</h1>
+<div class="paper">
+<p>0부터 9까지 한 자리 숫자 스티커가 숫자마다 열 장씩 있습니다. 이것으로 사물함에 60번부터 차례로 번호를 붙입니다. 6과 9는 뒤집어 서로 바꿔 쓸 수 있습니다.</p>
+
+<fieldset><legend>몇 번까지 붙일 수 있을까요?</legend>
+<label><input type="radio" name="a" value="0"><span>68번</span></label>
+<label><input type="radio" name="a" value="1"><span>77번</span></label>
+<label><input type="radio" name="a" value="2"><span>78번</span></label>
+<label><input type="radio" name="a" value="3"><span>79번</span></label>
+<label><input type="radio" name="a" value="4"><span>93번</span></label>
+</fieldset>
+</div>
+<div class="below"><p id="msg" role="status"></p><button type="button" id="send">답 제출</button></div>
+<section class="sol" id="sol" data-a="1" hidden>
+<h2>풀이</h2>
+<p class="ans">정답: 77번</p>
+<ol><li>60번대에는 6이 많이 듭니다. 하지만 9를 뒤집어 쓸 수 있으니 6과 9는 합쳐서 스무 장입니다. 60번부터 69번까지 6이 열한 장, 9가 한 장 들어 아직 여덟 장이 남습니다.</li><li>70번대로 가면 이번에는 7이 많이 듭니다. 7은 67번에 이미 한 장 썼습니다. 70번부터 76번까지 일곱 장을 더 쓰면 모두 여덟 장입니다.</li><li>77번에는 7이 두 장 듭니다. 이것으로 7 열 장을 다 씁니다.</li><li>77번까지 다른 숫자는 모자라지 않습니다. 78번에는 붙일 7이 없으므로 77번까지입니다.</li></ol>
+<p class="tip">6이 넉넉해졌다면, 그다음에는 어떤 숫자가 먼저 떨어질까요?</p>
+<div class="below"><button type="button" id="again">다시 풀기</button></div>
+</section>
+</main>
+</div>
+<script src="../app.js?v=34c74047"></script>
+</body>
+</html>
